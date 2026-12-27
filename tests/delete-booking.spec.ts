@@ -1,5 +1,6 @@
 import { test, expect } from '../fixtures/api-test';
 import { bookingSchema } from '../api/schemas/booking-schema';
+import { adminCredentials } from '../test-data/credentials';
 import { parseJson } from '../utils/parse-json';
 
 test.describe('Delete Booking Tests', () => {
@@ -19,6 +20,21 @@ test.describe('Delete Booking Tests', () => {
 
   test('deleting a booking without auth is rejected with 403 Forbidden', async ({ bookingClient, existingBooking }) => {
     const response = await bookingClient.delete(existingBooking.id);
+    expect(response.status()).toBe(403);
+
+    const stillThere = await parseJson(await bookingClient.get(existingBooking.id), bookingSchema);
+    expect(stillThere).toEqual(existingBooking.data);
+  });
+
+  test('a booking can be deleted with basic auth', async ({ bookingClient, existingBooking }) => {
+    const response = await bookingClient.delete(existingBooking.id, { basic: adminCredentials });
+    expect(response.ok()).toBeTruthy();
+
+    expect((await bookingClient.get(existingBooking.id)).status()).toBe(404);
+  });
+
+  test('deleting a booking with an invalid token is rejected with 403 Forbidden', async ({ bookingClient, existingBooking }) => {
+    const response = await bookingClient.delete(existingBooking.id, { token: 'not-a-real-token' });
     expect(response.status()).toBe(403);
 
     const stillThere = await parseJson(await bookingClient.get(existingBooking.id), bookingSchema);

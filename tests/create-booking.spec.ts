@@ -51,4 +51,24 @@ test.describe('Create Booking Tests', () => {
     expect(response.status()).toBe(400);
   });
 
+  test('a booking with text as its total price is rejected', async ({ bookingClient }) => {
+    test.fail(true, 'Restful-Booker bug: a text price is accepted and saved as null');
+    const response = await bookingClient.create({ ...buildBooking(), totalprice: 'one hundred' });
+    expect(response.status()).toBe(400);
+  });
+
+  test('a booking with a number as its first name is rejected', async ({ bookingClient }) => {
+    test.fail(true, 'Restful-Booker bug: a numeric first name crashes the server with 500 Internal Server Error');
+    const response = await bookingClient.create({ ...buildBooking(), firstname: 123 });
+    expect(response.status()).toBe(400);
+  });
+
+  test('a booking with an invalid checkin date is rejected', async ({ bookingClient }) => {
+    test.fail(true, 'Restful-Booker bug: an invalid date is accepted and saved as "0NaN-aN-aN"');
+    const response = await bookingClient.create(
+      buildBooking({ bookingdates: { checkin: 'not-a-date', checkout: '2030-05-01' } }),
+    );
+    expect(response.status()).toBe(400);
+  });
+
 });

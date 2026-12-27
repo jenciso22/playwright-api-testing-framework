@@ -45,4 +45,18 @@ test.describe('Update Booking Tests', () => {
     expect(response.status()).toBe(403);
   });
 
+  test('fully updating a booking that does not exist returns 404 Not Found', async ({ bookingClient, existingBooking, adminAuth }) => {
+    test.fail(true, 'Restful-Booker bug: PUT on an unknown id returns 405 Method Not Allowed');
+    await bookingClient.delete(existingBooking.id, adminAuth);
+    const response = await bookingClient.update(existingBooking.id, buildBooking(), adminAuth);
+    expect(response.status()).toBe(404);
+  });
+
+  test('partially updating a booking that does not exist returns 404 Not Found', async ({ bookingClient, existingBooking, adminAuth }) => {
+    test.fail(true, 'Restful-Booker bug: PATCH on an unknown id returns 405 Method Not Allowed');
+    await bookingClient.delete(existingBooking.id, adminAuth);
+    const response = await bookingClient.partialUpdate(existingBooking.id, { totalprice: 1 }, adminAuth);
+    expect(response.status()).toBe(404);
+  });
+
 });

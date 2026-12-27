@@ -42,10 +42,10 @@ npm run typecheck   # tsc -p .
 |---|---|
 | `health.spec.ts` | API availability |
 | `auth.spec.ts` | Token creation, invalid credentials |
-| `create-booking.spec.ts` | Create and read back, optional fields, validation of missing fields, impossible dates and negative prices |
-| `get-booking.spec.ts` | Get by id, list, filter by name, 404 for unknown ids |
-| `update-booking.spec.ts` | Full (PUT) and partial (PATCH) updates, token and basic auth, 403 without or with invalid auth |
-| `delete-booking.spec.ts` | Delete and verify, 403 without auth, unknown ids |
+| `create-booking.spec.ts` | Create and read back, optional fields, validation of missing fields, wrong data types, invalid or impossible dates and negative prices |
+| `get-booking.spec.ts` | Get by id, list, filter by name and dates, 404 for unknown ids |
+| `update-booking.spec.ts` | Full (PUT) and partial (PATCH) updates, token and basic auth, 403 without or with invalid auth, unknown ids |
+| `delete-booking.spec.ts` | Delete and verify, token and basic auth, 403 without or with invalid auth, unknown ids |
 
 ### Known Restful-Booker bugs (`test.fail()`)
 
@@ -56,6 +56,12 @@ npm run typecheck   # tsc -p .
 | `POST /booking` with missing fields | 400 | 500 |
 | `POST /booking` with checkout before checkin | 400 | 200, booking created |
 | `POST /booking` with a negative price | 400 | 200, booking created |
+| `POST /booking` with a text price | 400 | 200, price saved as `null` |
+| `POST /booking` with a numeric first name | 400 | 500 |
+| `POST /booking` with an invalid date | 400 | 200, date saved as `0NaN-aN-aN` |
+| `GET /booking?checkin=` with a booking's exact checkin date | Booking included | Booking left out |
+| `PUT /booking/:id` for an unknown id | 404 | 405 |
+| `PATCH /booking/:id` for an unknown id | 404 | 405 |
 | `DELETE /booking/:id` (success) | 204 | 201 |
 | `DELETE /booking/:id` for an unknown id | 404 | 405 |
 

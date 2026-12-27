@@ -1,0 +1,48 @@
+import { test, expect } from '../fixtures/apiTest';
+import { bookingSchema } from '../api/schemas/booking.schema';
+import { adminCredentials } from '../test-data/credentials';
+import { buildBooking } from '../test-data/factories/bookingFactory';
+import { parseJson } from '../utils/parseJson';
+
+test.describe('Update Booking Tests', () => {
+
+  test('a booking can be fully updated with a token', { tag: '@smoke' }, async ({ bookingClient, existingBooking, adminAuth }) => {
+    const changes = buildBooking();
+
+    const response = await bookingClient.update(existingBooking.id, changes, adminAuth);
+    expect(response.status()).toBe(200);
+    expect(await parseJson(response, bookingSchema)).toEqual(changes);
+
+    const fetched = await parseJson(await bookingClient.get(existingBooking.id), bookingSchema);
+    expect(fetched).toEqual(changes);
+  });
+
+  test('a booking can be updated with basic auth', async ({ bookingClient, existingBooking }) => {
+    const changes = buildBooking();
+    const response = await bookingClient.update(existingBooking.id, changes, { basic: adminCredentials });
+    expect(response.status()).toBe(200);
+    expect(await parseJson(response, bookingSchema)).toEqual(changes);
+  });
+
+  test('a partial update changes only the given fields', async ({ bookingClient, existingBooking, adminAuth }) => {
+    const changes = { totalprice: existingBooking.data.totalprice + 100, additionalneeds: 'Airport transfer' };
+
+    const response = await bookingClient.partialUpdate(existingBooking.id, changes, adminAuth);
+    expect(response.status()).toBe(200);
+    expect(await parseJson(response, bookingSchema)).toEqual({ ...existingBooking.data, ...changes });
+  });
+
+  test('updating a booking without auth is rejected with 403 Forbidden', async ({ bookingClient, existingBooking }) => {
+    const response = await bookingClient.update(existingBooking.id, buildBooking());
+    expect(response.status()).toBe(403);
+
+    const unchanged = await parseJson(await bookingClient.get(existingBooking.id), bookingSchema);
+    expect(unchanged).toEqual(existingBooking.data);
+  });
+
+  test('updating a booking with an invalid token is rejected with 403 Forbidden', async ({ bookingClient, existingBooking }) => {
+    const response = await bookingClient.partialUpdate(existingBooking.id, { totalprice: 1 }, { token: 'not-a-real-token' });
+    expect(response.status()).toBe(403);
+  });
+
+});

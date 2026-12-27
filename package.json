@@ -1,0 +1,40 @@
+{
+  "name": "playwright-api-testing-framework",
+  "version": "1.0.0",
+  "private": true,
+  "description": "API test automation framework with Playwright + TypeScript: typed API clients, zod contract validation, faker data factories and GitHub Actions CI",
+  "author": "jenciso22",
+  "license": "MIT",
+  "keywords": [
+    "playwright",
+    "typescript",
+    "api-testing",
+    "contract-testing",
+    "zod",
+    "test-automation",
+    "restful-booker"
+  ],
+  "scripts": {
+    "test": "playwright test",
+    "test:smoke": "playwright test --grep @smoke",
+    "report": "playwright show-report",
+    "lint": "oxlint",
+    "typecheck": "tsc -p .",
+    "prepare": "husky"
+  },
+  "devDependencies": {
+    "@faker-js/faker": "^10.6.0",
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12",
+    "dotenv": "^18.0.10",
+    "eslint-plugin-playwright": "^2.12.3",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.7.1",
+    "oxlint": "^1.99.0",
+    "typescript": "^7.1.2",
+    "zod": "^4.6.7"
+  },
+  "lint-staged": {
+    "*.{ts,js,mjs,cjs}": "oxlint"
+  }
+}

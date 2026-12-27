@@ -1,7 +1,7 @@
-import { test, expect } from '../fixtures/apiTest';
-import { authErrorSchema, tokenResponseSchema } from '../api/schemas/auth.schema';
+import { test, expect } from '../fixtures/api-test';
+import { authErrorSchema, tokenResponseSchema } from '../api/schemas/auth-schema';
 import { adminCredentials, invalidCredentials } from '../test-data/credentials';
-import { parseJson } from '../utils/parseJson';
+import { parseJson } from '../utils/parse-json';
 
 test.describe('Auth Tests', () => {
 

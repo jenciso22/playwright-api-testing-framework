@@ -1,7 +1,7 @@
-import { test, expect } from '../fixtures/apiTest';
-import { bookingSchema, createBookingResponseSchema } from '../api/schemas/booking.schema';
-import { buildBooking } from '../test-data/factories/bookingFactory';
-import { parseJson } from '../utils/parseJson';
+import { test, expect } from '../fixtures/api-test';
+import { bookingSchema, createBookingResponseSchema } from '../api/schemas/booking-schema';
+import { buildBooking } from '../test-data/factories/booking-factory';
+import { parseJson } from '../utils/parse-json';
 
 test.describe('Create Booking Tests', () => {
 

@@ -1,6 +1,6 @@
-import { test, expect } from '../fixtures/apiTest';
-import { bookingSchema } from '../api/schemas/booking.schema';
-import { parseJson } from '../utils/parseJson';
+import { test, expect } from '../fixtures/api-test';
+import { bookingSchema } from '../api/schemas/booking-schema';
+import { parseJson } from '../utils/parse-json';
 
 test.describe('Delete Booking Tests', () => {
 

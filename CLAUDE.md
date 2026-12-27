@@ -9,7 +9,7 @@ Playwright + TypeScript API test suite for Restful-Booker (https://restful-booke
 
 ## Test conventions
 
-- **Import `test`/`expect` from `../fixtures/apiTest`**, never from `@playwright/test`.
+- **Import `test`/`expect` from `../fixtures/api-test`**, never from `@playwright/test`.
 - **Requests go through the clients in `api/clients/`.** Specs don't call `request.get/post/...` or build URLs and auth headers (the health check's `/ping` is the only exception). A new endpoint gets a method on the right client.
 - **Create bookings through the `bookingClient` fixture** (or use `existingBooking`), so they're deleted after the test. Never leave data behind on the shared demo.
 - **Validate response bodies with `parseJson(response, schema)`** using the zod schemas in `api/schemas/`. Add a schema for any new response shape; types come from `z.infer`, not hand-written interfaces.

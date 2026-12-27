@@ -1,5 +1,5 @@
 import type { APIRequestContext, APIResponse } from '@playwright/test';
-import type { Booking } from '../schemas/booking.schema';
+import type { Booking } from '../schemas/booking-schema';
 import type { Credentials } from '../../test-data/credentials';
 
 /** Write endpoints accept either a token (as a cookie) or HTTP basic auth */

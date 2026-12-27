@@ -29,7 +29,7 @@ npm run typecheck   # tsc -p .
 
 - **`api/clients/`**: one typed client per resource (`AuthClient`, `BookingClient`), the API equivalent of page objects. Tests never build URLs or headers themselves. `BookingClient` supports both of Restful-Booker's auth methods, token cookie and HTTP basic.
 - **`api/schemas/`**: [zod](https://zod.dev) schemas for every response. They're strict, so a missing, extra or wrongly-typed field fails the test (contract testing). The TypeScript types (`Booking`, ...) are inferred from them.
-- **`fixtures/apiTest.ts`**: custom fixtures.
+- **`fixtures/api-test.ts`**: custom fixtures.
   - `authToken`: one admin token per worker, shared by its tests.
   - `bookingClient`: records every booking it creates and deletes them after the test, so the shared demo isn't left full of test data.
   - `existingBooking`: a fresh booking created before the test, for read, update and delete tests.

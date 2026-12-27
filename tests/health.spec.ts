@@ -1,4 +1,4 @@
-import { test, expect } from '../fixtures/apiTest';
+import { test, expect } from '../fixtures/api-test';
 
 test.describe('Health Check Tests', () => {
 

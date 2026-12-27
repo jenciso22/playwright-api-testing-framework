@@ -1,11 +1,11 @@
 import { test as base, request as playwrightRequest } from '@playwright/test';
-import { AuthClient } from '../api/clients/authClient';
-import { BookingClient, type Auth } from '../api/clients/bookingClient';
-import { createBookingResponseSchema, type Booking } from '../api/schemas/booking.schema';
-import { tokenResponseSchema } from '../api/schemas/auth.schema';
+import { AuthClient } from '../api/clients/auth-client';
+import { BookingClient, type Auth } from '../api/clients/booking-client';
+import { createBookingResponseSchema, type Booking } from '../api/schemas/booking-schema';
+import { tokenResponseSchema } from '../api/schemas/auth-schema';
 import { adminCredentials } from '../test-data/credentials';
-import { buildBooking } from '../test-data/factories/bookingFactory';
-import { parseJson } from '../utils/parseJson';
+import { buildBooking } from '../test-data/factories/booking-factory';
+import { parseJson } from '../utils/parse-json';
 
 type TestFixtures = {
   authClient: AuthClient;

@@ -1,5 +1,5 @@
 import { faker } from '@faker-js/faker';
-import type { Booking } from '../../api/schemas/booking.schema';
+import type { Booking } from '../../api/schemas/booking-schema';
 import { addDays, toIsoDate } from '../../utils/dates';
 
 /** A valid, random booking in the future. Pass overrides for the fields a test cares about. */

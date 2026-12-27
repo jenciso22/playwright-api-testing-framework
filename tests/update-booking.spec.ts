@@ -1,8 +1,8 @@
-import { test, expect } from '../fixtures/apiTest';
-import { bookingSchema } from '../api/schemas/booking.schema';
+import { test, expect } from '../fixtures/api-test';
+import { bookingSchema } from '../api/schemas/booking-schema';
 import { adminCredentials } from '../test-data/credentials';
-import { buildBooking } from '../test-data/factories/bookingFactory';
-import { parseJson } from '../utils/parseJson';
+import { buildBooking } from '../test-data/factories/booking-factory';
+import { parseJson } from '../utils/parse-json';
 
 test.describe('Update Booking Tests', () => {
 

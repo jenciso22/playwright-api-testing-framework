@@ -51,8 +51,13 @@ export const test = base.extend<TestFixtures, WorkerFixtures>({
     const created: number[] = [];
     const client = new BookingClient(request, (id) => created.push(id));
     await use(client);
-    // Best-effort cleanup: a test may already have deleted its booking.
-    for (const id of created) await client.delete(id, { token: authToken });
+    for (const id of created) {
+      const response = await client.delete(id, { token: authToken });
+      // A test may already have deleted its booking: Restful-Booker answers 405 for unknown ids (404 would be correct).
+      if (!response.ok() && ![404, 405].includes(response.status())) {
+        console.warn(`Cleanup failed: booking ${id} was not deleted (HTTP ${response.status()})`);
+      }
+    }
   },
 
   existingBooking: async ({ bookingClient }, use) => {

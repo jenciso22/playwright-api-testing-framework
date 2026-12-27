@@ -1,5 +1,6 @@
 import { test, expect } from '../fixtures/api-test';
-import { bookingIdsSchema, bookingSchema } from '../api/schemas/booking-schema';
+import { bookingIdsSchema, bookingSchema, createBookingResponseSchema } from '../api/schemas/booking-schema';
+import { buildBooking } from '../test-data/factories/booking-factory';
 import { parseJson } from '../utils/parse-json';
 
 test.describe('Get Booking Tests', () => {
@@ -17,8 +18,12 @@ test.describe('Get Booking Tests', () => {
 
   test('bookings can be filtered by guest name', async ({ bookingClient, existingBooking }) => {
     const { firstname, lastname } = existingBooking.data;
+    const otherGuest = buildBooking({ firstname: `Not ${firstname}`, lastname });
+    const other = await parseJson(await bookingClient.create(otherGuest), createBookingResponseSchema);
+
     const ids = await parseJson(await bookingClient.getIds({ firstname, lastname }), bookingIdsSchema);
     expect(ids).toContainEqual({ bookingid: existingBooking.id });
+    expect(ids).not.toContainEqual({ bookingid: other.bookingid });
   });
 
   test('fetching a booking that does not exist returns 404 Not Found', async ({ bookingClient, existingBooking, adminAuth }) => {
